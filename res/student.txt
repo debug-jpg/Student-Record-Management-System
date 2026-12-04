@@ -1,0 +1,6 @@
+101|Juan Dela Cruz|18|M
+102|Maria Santos|17|F
+103|Jhon Michael Capiz|19|M
+104|Kevin Carl Cal|17|M
+105|John Emmanuel Manondo|20|M
+106|Lucia Mae Aspe|20|F
