@@ -18,7 +18,7 @@ public class Main {
 
             switch (choice) {
                 case 1: studentManager.displayStudentRecord(students, gradeManager.getSubjects()); break;
-                case 2: gradeManager.GradingSystem(students); break;
+                case 2: gradeManager.encodeGrades(students); break;
                 case 3: for (Student stud : students) requestProcessor.addRequest(stud); break;
                 case 4: requestProcessor.processNext(); break;
                 case 5: requestProcessor.displayQueue(); break;

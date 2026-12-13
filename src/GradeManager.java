@@ -16,7 +16,12 @@ public class GradeManager {
     };
     private final Scanner userInput = new Scanner(System.in);
 
-    public void GradingSystem(LinkedList<Student> students) {
+    /**
+     * This sets the grade to be processed.
+     *
+     * @param students
+     */
+    public void encodeGrades(LinkedList<Student> students) {
         for (Student s : students) {
             System.out.println("Grades for " + s.getName());
 
@@ -24,13 +29,6 @@ public class GradeManager {
                 System.out.print(" " + subjects[i] + ": ");
                 s.setPendingGrades(i, userInput.nextDouble());
             }
-        }
-    }
-
-    public void encodeGrades(Student stud) {
-        for (int i = 0; i < subjects.length; i++) {
-            System.out.print(subjects[i] +  ": ");
-            stud.setPendingGrades(i, userInput.nextDouble());
         }
     }
     

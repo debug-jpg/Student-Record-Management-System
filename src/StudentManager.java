@@ -9,10 +9,17 @@ import java.util.LinkedList;
 public class StudentManager {
     String file;
 
+    // Initializes the file.
     public StudentManager(String file) {
         this.file = file;
     }
-    
+
+    /**
+     * ONLY display the student records, grades are not included.
+     *
+     * @param students
+     * @param subjects
+     */
     public void displayStudentRecord(LinkedList<Student> students, String[] subjects) {
         System.out.println("=".repeat(50));
         System.out.printf("%32s%n", "Student Record");
@@ -27,6 +34,12 @@ public class StudentManager {
         }
     }
 
+    /**
+     * Displays both student record and student grades.
+     *
+     * @param students
+     * @param subjects
+     */
     public void displayStudentGrade(LinkedList<Student> students, String[] subjects) {
         int width = 95;
         System.out.println("=".repeat(width));
@@ -53,6 +66,13 @@ public class StudentManager {
         }
     }
 
+    /**
+     * This reads the "student.txt" file.
+     * Then it stores the read file to {@link LinkedList}
+     *
+     * @param subjectCount
+     * @return LinkedList
+     */
     public LinkedList<Student> readFile(int subjectCount) {
         LinkedList<Student> students = new LinkedList<>();
 
@@ -65,10 +85,11 @@ public class StudentManager {
                 if (data.length < 4) continue;
 
                 students.add(new Student(
-                    data[0].trim(), data[1].trim(),
-                    Integer.parseInt(data[2].trim()),
-                    data[3].trim(),
-                    subjectCount
+                    data[0].trim(), // Student ID
+                    data[1].trim(), // Student Name
+                    Integer.parseInt(data[2].trim()), // Student age. converted from string to int
+                    data[3].trim(), // Student Sex
+                    subjectCount // The amount of subject the student has.
                 ));
             }
         } catch (IOException e) {
