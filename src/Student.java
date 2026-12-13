@@ -17,6 +17,7 @@ public class Student {
     private boolean queued = false;
     // Brobio will explain to here
 
+    // Initializes the variables.
     public Student(String id, String name, int age, String sex, int subjects) {
         this.id = id;
         this.name = name;
@@ -26,10 +27,11 @@ public class Student {
         this.pendingGrades = new double[subjects];
     }
 
-    public void setGrade(int subjectIndex,  double grade) {
-        grades[subjectIndex] = grade;
-    }
-
+    /**
+     * Average of the grade.
+     *
+     * @return double
+     */
     public double getAverage() {
         double sum = 0;
         for (double myGrade : grades) sum += myGrade;
@@ -37,11 +39,20 @@ public class Student {
     }
 
     // Brobio will explain from here.
+    /**
+     * Set the grades temporarily here until processed.
+     *
+     * @param subjectIndex
+     * @param grade
+     */
     public void setPendingGrades(int subjectIndex, double grade) {
         pendingGrades[subjectIndex] = grade;
         hasPending = true;
     }
 
+    /**
+     * Processed grades will be stored here and connects to the students.
+     */
     public void commitGrades() {
         System.arraycopy(pendingGrades, 0, grades, 0, grades.length);
         hasPending = false;
@@ -54,7 +65,7 @@ public class Student {
     }
     // Brobio will explain to here.
 
-    
+    // Getters. It gets the value of the privatized variables.
     public String getId() {
         return id;
     }
