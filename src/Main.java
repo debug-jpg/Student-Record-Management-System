@@ -1,25 +1,44 @@
-import java.io.*;
 import java.util.LinkedList;
+import java.util.Scanner;
 
 public class Main {
-    void main() throws IOException {
+    void main() {
+        Scanner userInput = new Scanner(System.in);
         StudentManager studentManager = new StudentManager("student.txt");
         GradeManager gradeManager = new GradeManager();
-        RequestProcessor requestProcessor = new RequestProcessor(gradeManager);
-
         LinkedList<Student> students = studentManager.readFile(gradeManager.getSubjects().length);
+        RequestProcessor requestProcessor = new RequestProcessor();
 
-        studentManager.displayStudentRecord(students, gradeManager.getSubjects());
-        System.out.println();
-        gradeManager.GradingSystem(students);
+        int choice;
 
-        for (Student s : students) {
-            requestProcessor.addRequest(s);
-        }
+        do {
+            printMenu();
+            System.out.print("Enter choice: ");
+            choice = userInput.nextInt();
 
-        requestProcessor.displayQueue();
-        requestProcessor.processAll();
+            switch (choice) {
+                case 1: studentManager.displayStudentRecord(students, gradeManager.getSubjects()); break;
+                case 2: gradeManager.GradingSystem(students); break;
+                case 3: for (Student stud : students) requestProcessor.addRequest(stud); break;
+                case 4: requestProcessor.processNext(); break;
+                case 5: requestProcessor.displayQueue(); break;
+                case 6: studentManager.displayStudentGrade(students, gradeManager.getSubjects()); break;
+                case 0: System.out.println("Goodbye!"); break;
+                default: System.err.println("Invalid Choice!");
+            }
+        } while (choice != 0);
 
-        studentManager.displayStudentGrade(students, gradeManager.getSubjects());
+        userInput.close();
+    }
+
+    void printMenu() {
+        System.out.println("\n===== MAIN MENU =====");
+        System.out.println("1. Display student records");
+        System.out.println("2. Add grade");
+        System.out.println("3. Add grade encoding request");
+        System.out.println("4. Process next request");
+        System.out.println("5. View queue");
+        System.out.println("6. Display student grade records");
+        System.out.println("0. Exit");
     }
 }

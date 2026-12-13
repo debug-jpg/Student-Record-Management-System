@@ -22,24 +22,18 @@ public class GradeManager {
 
             for (int i = 0; i < subjects.length; i++) {
                 System.out.print(" " + subjects[i] + ": ");
-                s.setGrade(i, userInput.nextDouble());
+                s.setPendingGrades(i, userInput.nextDouble());
             }
-
-            System.out.println("Average: " + s.getAverage());
-
-            System.out.println();
         }
     }
 
     public void encodeGrades(Student stud) {
         for (int i = 0; i < subjects.length; i++) {
             System.out.print(subjects[i] +  ": ");
-            stud.setGrade(i, userInput.nextDouble());
+            stud.setPendingGrades(i, userInput.nextDouble());
         }
-
-        System.out.println("Average: " + stud.getAverage());
     }
-
+    
     public String[] getSubjects() {
         return subjects;
     }
