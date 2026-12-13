@@ -9,14 +9,20 @@ import java.util.Queue;
 
 public class RequestProcessor {
     private Queue<Student> queue = new LinkedList<>();
-    private GradeManager gradeManager;
-
-    public RequestProcessor(GradeManager gradeManager) {
-        this.gradeManager = gradeManager;
-    }
 
     public void addRequest(Student student) {
+        if (!student.hasPending()) {
+            System.out.println(student.getName() + " has no grades to encode. Skipped.");
+            return;
+        }
+
+        if (student.isQueued()) {
+            System.out.println(student.getName() + " is already queued.");
+            return;
+        }
+
         queue.offer(student);
+        student.setQueued(true);
         System.out.println(student.getName() + " added to the queue. (Position: " + queue.size() + ")");
     }
 
@@ -26,8 +32,11 @@ public class RequestProcessor {
         if (current == null) {
             System.out.println("No request to process.");
         }
-
-        System.out.println("Now processing: " + current.getName());
+        else {
+            current.commitGrades();
+            current.setQueued(false);
+            System.out.println("Now processing: " + current.getName());
+        }
     }
 
     public void processAll() {
@@ -38,11 +47,12 @@ public class RequestProcessor {
         if (queue.isEmpty()) {
             System.out.println("Queue is empty.");
         }
-
-        System.out.println("Waiting in queue:");
-        int pos = 1;
-        for (Student stud : queue) {
-            System.out.println(pos++ + ". " + stud.getName());
+        else {
+            System.out.println("Waiting in queue:");
+            int pos = 1;
+            for (Student stud : queue) {
+                System.out.println(pos++ + ". " + stud.getName());
+            }
         }
     }
 }
