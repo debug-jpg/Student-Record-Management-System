@@ -1,0 +1,8 @@
+101|Juan Dela Cruz|18|M
+102|Maria Santos|17|F
+103|Pedro Reyes|18|M
+104|Ana Villanueva|17|F
+105|Jose Bautista|19|M
+106|Liza Mendoza|18|F
+107|Carlo Ramos|17|M
+108|Bea Navarro|18|F
