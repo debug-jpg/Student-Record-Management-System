@@ -1,3 +1,8 @@
+/**
+* This code will be explained by Jhon Michael Capiz"
+*
+* @author Jhon Michael Capiz
+*/
 import java.io.*;
 import java.util.LinkedList;
 

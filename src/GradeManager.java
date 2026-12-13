@@ -1,3 +1,8 @@
+/**
+ * This code will be explained by Renz Christian Brobio"
+ *
+ * @author Renz Christian Brobio
+ */
 import java.util.LinkedList;
 import java.util.Scanner;
 

@@ -1,3 +1,9 @@
+/**
+* This code will be explained by Jhon Michael Capiz"
+*
+* @author Jhon Michael Capiz
+*/
+
 public class Student {
     private String id;
     private String name;
