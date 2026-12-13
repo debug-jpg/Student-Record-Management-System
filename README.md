@@ -8,7 +8,7 @@ The system loads student information from a text file, allows users to input gra
 
 - **Student Management** – Load and display student records from a text file.
 - **Grade Management** – Input grades for five predefined subjects and automatically calculate student averages.
-- **Student Ranking** – Sort students according to their academic averages and display the Top N students.
+- **Student Ranking** – Ranking students according to their academic averages and display the Top N students.
 - **Searching** – Search for students using their ID or name.
 - **Undo System** – Revert the most recent grade input using a Stack.
 - **Request Processing** – Process student grade-encoding requests in order using a Queue.
