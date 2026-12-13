@@ -27,6 +27,32 @@ public class StudentManager {
         }
     }
 
+    public void displayStudentGrade(LinkedList<Student> students, String[] subjects) {
+        int width = 95;
+        System.out.println("=".repeat(width));
+        System.out.printf("%55s%n", "Student Record");
+        System.out.println("=".repeat(width));
+        System.out.println();
+
+        // header
+        System.out.printf("%-8s%-22s%-6s%-6s", "ID", "Name", "Age", "Sex");
+        for (String subject : subjects) {
+            System.out.printf("%-9s", subject);
+        }
+        System.out.printf("%-8s%n", "Avg");
+        System.out.println("-".repeat(width));
+
+        // rows
+        for (Student s : students) {
+            System.out.printf("%-8s%-22s%-6d%-6s",
+                              s.getId(), s.getName(), s.getAge(), s.getSex());
+            for (double g : s.getGrades()) {
+                System.out.printf("%-9.2f", g);
+            }
+            System.out.printf("%-8.2f%n", s.getAverage());
+        }
+    }
+
     public LinkedList<Student> readFile(int subjectCount) {
         LinkedList<Student> students = new LinkedList<>();
 
